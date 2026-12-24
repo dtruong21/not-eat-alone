@@ -30,7 +30,7 @@ Boots, signs in, persists, instrumented.
 
 ## Phase 1 — Meal-first core loop ✅
 
-- ✅ Auth: phone, Apple, Google + 18+ gate; profile setup/edit with photos
+- ✅ Auth: Apple, Google (phone built, hidden) + 18+ gate; profile setup/edit with photos
 - ✅ Create a meal: **real Places search** (Paris) via the `searchRestaurants` Cloud Function, time, note, women-only
 - ✅ Discovery: list of open, future meals; meal detail
 - ✅ Open restaurant in Maps (link-out; embedded map deferred)

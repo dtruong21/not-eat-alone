@@ -124,7 +124,7 @@ Failure modes that bite mobile + Firebase apps regardless of feature:
 
 - [ ] **VoiceOver, AppButton idle to loading.** iPhone with VoiceOver on: on the sign-in screen focus "Send code" (spoken as a button), double-tap with a valid number: the spinner replaces the label and VoiceOver announces "Sending code…" once, as a disabled button, without losing focus; on the code screen type six digits: "Verifying…" is announced; a wrong code announces the field error and focus returns to the field. Same idle to loading to idle check for "Continue" on the age gate and profile setup ("Saving…"). (Widget tests pin the semantics tree, not what VoiceOver speaks.)
 - [ ] **Apple button label at 320 pt.** On an iPhone SE class device (or the "Convyve UX Small" simulator) with the largest accessibility text size: "Continue with Apple" is fully visible, not wrapped or clipped (the package fixes the label at 0.43 x the 56 pt height and the screen caps its text scale at 1x), in light and dark.
-- [ ] **Android phone auto-verification.** On a real Android device whose SIM receives the SMS (or an instant-verification test number): Firebase can call `verificationCompleted` without ever calling `codeSent`. In the code, `AuthRepositoryImpl.verifyPhone` then signs in with the credential (`signInWithCredential`, not awaited) and does not call the screen back, so the sign-in screen keeps its "Sending code…" spinner until the router leaves it (signed in -> age gate or Discover). Expected: the spinner stays, then the app moves on; no code screen is shown. If `signInWithCredential` fails, nothing is reported either: the spinner stays until the 60 s timeout shows "Something went wrong — please try again." Check both and decide whether the failure should be surfaced (not changed in 17a).
+- [ ] **Android phone auto-verification** (hidden for now; only with `PHONE_SIGNIN=true`). On a real Android device whose SIM receives the SMS (or an instant-verification test number): Firebase can call `verificationCompleted` without ever calling `codeSent`. In the code, `AuthRepositoryImpl.verifyPhone` then signs in with the credential (`signInWithCredential`, not awaited) and does not call the screen back, so the sign-in screen keeps its "Sending code…" spinner until the router leaves it (signed in -> age gate or Discover). Expected: the spinner stays, then the app moves on; no code screen is shown. If `signInWithCredential` fails, nothing is reported either: the spinner stays until the 60 s timeout shows "Something went wrong — please try again." Check both and decide whether the failure should be surfaced (not changed in 17a).
 - [ ] **Focusing fields scrolls Continue into view (real device).** Profile setup on a small iPhone and a mid-size Android with the software keyboard: tap Name, then Bio, type a few lines: Bio's caret stays visible and Continue (plus the "Still needed" line) can be reached without dismissing the keyboard; repeat with the largest text size. Widget tests simulate the keyboard inset only.
 
 ### Discover, meal detail, create meal, restaurant search (UX plan 17b) — automated
@@ -212,12 +212,12 @@ Status: active
 Related PRD entry: `docs/PRD.md § Auth`
 
 **Golden path:**
-- [ ] Signed-out launch lands on `/auth/signin` (verified 2026-09-19, iOS Simulator, stage flavor — screen renders Google/Apple/phone, phone defaults to +33).
+- [ ] Signed-out launch lands on `/auth/signin` (verified 2026-09-19, iOS Simulator, stage flavor — screen renders Google/Apple/phone, phone defaults to +33; phone since hidden).
 - [ ] Google sign-in (iOS stage) → age gate on first run → home. *(Needs a real Google account tap; not automatable — run manually.)*
 - [ ] New user hits the 18+ age gate; DOB ≥ 18 → writes `users/{uid}` (ageVerified) → home; DOB < 18 → blocked message + auto sign-out.
 - [ ] Returning verified user skips the age gate → straight to home.
 - [ ] Sign out → returns to `/auth/signin`.
-- [ ] Phone: `+33` number → "Send code" → OTP screen → verify → age gate/home. *(Needs APNs + a real SMS — pending native setup.)*
+- [ ] Phone (only with `--dart-define=PHONE_SIGNIN=true`): `+33` number → "Send code" → OTP screen → verify → age gate/home. *(Needs APNs + a real SMS — pending native setup.)*
 
 **Edge cases (specific to this feature):**
 - [ ] DOB exactly 18 today = allowed; one day short = blocked (unit-tested in `age_test.dart`).
@@ -666,7 +666,7 @@ Automated: `test/features/meal/application/maps_launcher_provider_test.dart`, `m
 
 **Manual on a device with `--dart-define=ANALYTICS_IN_DEV=true`, Firebase Analytics DebugView:**
 - [ ] Cold start: `app_opened` (`is_cold_start: true`); background and resume: `app_opened` (`false`).
-- [ ] Brand-new account via Google / Apple / phone: one `signup_completed` with the right `method`; user properties `signup_date`, `signup_method`, `app_version`, `platform` appear.
+- [ ] Brand-new account via Google / Apple: one `signup_completed` with the right `method`; user properties `signup_date`, `signup_method`, `app_version`, `platform` appear.
 - [ ] Sign out and sign back in with an existing account: one `signin_completed`; no `signup_completed`.
 - [ ] Kill and relaunch while signed in: `app_opened` + identify, but no `signin_completed`.
 - [ ] After sign-out, new events carry no user id (`reset`).

@@ -17,6 +17,13 @@ final authRepositoryProvider = Provider<AuthRepository>(
   (ref) => AuthRepositoryImpl(),
 );
 
+/// Phone (SMS) sign-in is off for now: each SMS costs money. Turn it back on
+/// with `--dart-define=PHONE_SIGNIN=true` and enable the Phone provider in the
+/// Firebase console.
+final phoneSigninEnabledProvider = Provider<bool>(
+  (ref) => const bool.fromEnvironment('PHONE_SIGNIN'),
+);
+
 /// The current auth session, or `null` when signed out.
 final authStateProvider = StreamProvider<AuthUser?>(
   (ref) => ref.watch(authRepositoryProvider).authStateChanges(),

@@ -55,7 +55,10 @@ void main() {
     Object? Function(Object?)? onPhonePush,
   }) async {
     container = ProviderContainer(
-      overrides: [authRepositoryProvider.overrideWithValue(authRepository)],
+      overrides: [
+        phoneSigninEnabledProvider.overrideWithValue(true),
+        authRepositoryProvider.overrideWithValue(authRepository),
+      ],
     );
     addTearDown(container.dispose);
     final router = GoRouter(
@@ -121,9 +124,7 @@ void main() {
   testWidgets(
     'tapping Google calls signInWithGoogle and fires signin_started(google)',
     (tester) async {
-      when(
-        () => authRepository.signInWithGoogle(),
-      ).thenAnswer((_) async {});
+      when(() => authRepository.signInWithGoogle()).thenAnswer((_) async {});
 
       await pumpScreen(tester);
 
@@ -503,9 +504,9 @@ void main() {
       void Function(String)? lateCodeSent;
       var pushes = 0;
       stubVerifyPhone((codeSent, _) async => lateCodeSent = codeSent);
-      when(() => authRepository.signInWithGoogle()).thenAnswer(
-        (_) => Completer<void>().future,
-      );
+      when(
+        () => authRepository.signInWithGoogle(),
+      ).thenAnswer((_) => Completer<void>().future);
       await pumpScreen(tester, onPhonePush: (_) => pushes++);
       await enterValidPhone(tester);
       await tester.tap(find.text('Send code'));
@@ -589,19 +590,13 @@ void main() {
       await tester.pump();
       final send = find.widgetWithText(FilledButton, 'Send code');
       // Precondition: without a focus-scroll the button is under the keyboard.
-      expect(
-        tester.getBottomLeft(send).dy,
-        greaterThan(568 - keyboard),
-      );
+      expect(tester.getBottomLeft(send).dy, greaterThan(568 - keyboard));
 
       // Focusing the field (what the app does after an invalid number, and
       // what a tap does) scrolls it up by its scrollPadding.
       await tester.showKeyboard(find.byKey(const Key('signin_phone_field')));
       await tester.pumpAndSettle();
-      expect(
-        tester.getBottomLeft(send).dy,
-        lessThanOrEqualTo(568 - keyboard),
-      );
+      expect(tester.getBottomLeft(send).dy, lessThanOrEqualTo(568 - keyboard));
     });
 
     testWidgets('only digits, + and spaces are accepted; autofill hint set', (
@@ -672,5 +667,19 @@ void main() {
       await tester.pump();
       expect(container.read(underageNoticeProvider), isFalse);
     });
+  });
+
+  testWidgets('phone sign-in is hidden by default', (tester) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [authRepositoryProvider.overrideWithValue(authRepository)],
+        child: MaterialApp(theme: buildTheme(Brightness.light), home: const SigninScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('signin_google_button')), findsOneWidget);
+    expect(find.byKey(const Key('signin_phone_field')), findsNothing);
+    expect(find.text('Send code'), findsNothing);
+    expect(find.text('or'), findsNothing);
   });
 }

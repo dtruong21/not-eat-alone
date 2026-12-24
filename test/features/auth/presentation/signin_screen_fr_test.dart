@@ -23,7 +23,10 @@ void main() {
     bool underage = false,
   }) async {
     container = ProviderContainer(
-      overrides: [authRepositoryProvider.overrideWithValue(repo)],
+      overrides: [
+        phoneSigninEnabledProvider.overrideWithValue(true),
+        authRepositoryProvider.overrideWithValue(repo),
+      ],
     );
     addTearDown(container.dispose);
     if (underage) {

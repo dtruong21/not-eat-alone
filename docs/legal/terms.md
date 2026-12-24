@@ -22,7 +22,7 @@ By using Convyve (the "Service," "app," "we," "us," or "our"), you agree to thes
 ## 3. Your account
 
 - **Account responsibility:** You are solely responsible for all activity on your account. This includes any meals posted, matches made, messages sent, and ratings given in your name.
-- **Credential security:** Keep your sign-in credentials, password, and authentication method (email, phone, Google account, Apple account) secure and confidential.
+- **Credential security:** Keep your sign-in credentials, password, and authentication method (email, Google account, Apple account) secure and confidential.
 - **Unauthorized access:** If you suspect unauthorized access to your account, notify us immediately at **placeholder@convyve.com** and change your password/revoke app access from your sign-in provider.
 - **Inactive accounts:** Convyve is not responsible for the loss of data or access if your account becomes inactive.
 

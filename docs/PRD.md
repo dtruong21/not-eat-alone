@@ -51,7 +51,7 @@ Joiners are approval-gated, women-only meals exist, and block/report is always o
 - [x] Host approves every join — no auto-match
 - [x] Women-only meals (self-declared gender in v1)
 - [x] Block and report (user, meal, message)
-- [x] 18+ gate; sign-in with phone, Apple or Google
+- [x] 18+ gate; sign-in with Apple or Google (phone sign-in hidden for now to avoid SMS cost; `PHONE_SIGNIN=true` brings it back)
 - [x] Safety-tips card
 - [x] Account deletion
 - [x] Contact support (Settings; address shown in-app)
@@ -164,7 +164,7 @@ As a person on Convyve, I want other users to see only my name, photo, bio, age 
 - [x] `docs/legal/privacy.md` lists exactly what is public (name, photos, bio, age, rating) and what is private (date of birth, gender). **Still to do at submission:** the same wording in the App Store / Play privacy labels.
 
 **Out of scope (cut from this feature):**
-- Server-side age or identity verification (ID check, document upload) — v1 stays self-attested behind phone sign-in.
+- Server-side age or identity verification (ID check, document upload) — v1 stays self-attested behind Apple / Google sign-in.
 - Hiding the 18+ gate from the owner's own device, or tamper-proof age (the owner can still lie about age before verification).
 - Age bands/ranges instead of exact age; per-field visibility settings; showing profiles only to matched users.
 - Other rule-hardening gaps from the same QA sweep (report payload limits, server-set message timestamps) — tracked in `docs/bugs/closed/2026-10-09-firestore-rules-hardening-gaps.md`.
@@ -220,7 +220,7 @@ Things deliberately deferred. Anything that lives here cannot be argued back int
 Track here. Resolve before implementation, never during.
 
 - [ ] **Scope tension.** The approved v1 design (`docs/superpowers/specs/2026-09-18-not-eat-alone-v1-design.md`) calls v1 "a complete, polished product" with a discovery map and Maps SDK; this PRD's rule zero says v1 is a minimum. Current call: list-only discovery + "Open in Maps" link-out, embedded map post-MVP. Confirm or re-scope before launch.
-- [x] **Moderation — decided 2026-10-09: ship the Paris soft launch without automated profanity/image moderation.** Mitigations in v1: host approves every join, report (user/meal/message) and block are always available, a self-declared 18+ age gate behind phone / Apple / Google sign-in (age is not independently verified), small soft-launch audience. Revisit before any geo-expansion or after the first reported abuse. **Risk to watch:** Apple (Guideline 1.2) and Google Play user-generated-content rules expect a way to filter objectionable content as well as report/block and published contact info; a reviewer may reject the build. If so, the smallest fix is a server-side blocklist check on chat messages and profile text, not image moderation.
+- [x] **Moderation — decided 2026-10-09: ship the Paris soft launch without automated profanity/image moderation.** Mitigations in v1: host approves every join, report (user/meal/message) and block are always available, a self-declared 18+ age gate behind Apple / Google sign-in (age is not independently verified), small soft-launch audience. Revisit before any geo-expansion or after the first reported abuse. **Risk to watch:** Apple (Guideline 1.2) and Google Play user-generated-content rules expect a way to filter objectionable content as well as report/block and published contact info; a reviewer may reject the build. If so, the smallest fix is a server-side blocklist check on chat messages and profile text, not image moderation.
 - [x] **Reminders — decided 2026-10-09: build the T-24h / T-2h meal reminders into v1** (no-show risk is the main liveness risk; see Feature specs).
 - [x] **North-star metric — defined 2026-10-09:** weekly completed meals (see `docs/TRACKING-PLAN.md`). Targets to be set after four weeks of soft-launch data.
 - [ ] **Persona.** Validate the target user with the first 20 beta testers (who they are, why they'd join a stranger's meal).

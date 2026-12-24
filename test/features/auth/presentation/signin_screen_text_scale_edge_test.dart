@@ -29,6 +29,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          phoneSigninEnabledProvider.overrideWithValue(true),
           authRepositoryProvider.overrideWithValue(_MockAuthRepository()),
         ],
         child: MaterialApp(

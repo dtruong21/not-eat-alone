@@ -56,6 +56,7 @@ void main() {
       ProviderScope(
         overrides: [
           appVersionProvider.overrideWith((ref) async => 'v1.1.0 (build 2)'),
+          phoneSigninEnabledProvider.overrideWithValue(true),
           authRepositoryProvider.overrideWithValue(auth),
           authStateProvider.overrideWith(
             (ref) => Stream.value(

@@ -88,7 +88,7 @@ PENSÉ POUR TOI
 • Un design simple : pas de fouillis, juste des repas
 • Gratuit, sans publicité ni achat intégré
 • En français et en anglais
-• Connexion avec Apple, Google ou ton numéro de téléphone
+• Connexion avec Apple ou Google
 • Tes données t’appartiennent : supprime ton compte quand tu veux, directement dans l’appli
 
 Télécharge Convyve et trouve ton prochain repas en bonne compagnie.
