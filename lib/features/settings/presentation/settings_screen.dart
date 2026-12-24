@@ -171,9 +171,9 @@ class SettingsScreen extends ConsumerWidget {
       accountDeletionControllerProvider.select((s) => s.isLoading),
     );
     final versionAsync = ref.watch(appVersionProvider);
-    final phone = ref.watch(
-      authStateProvider.select((a) => a.value?.phoneNumber),
-    );
+    final phone = ref.watch(phoneSigninEnabledProvider)
+        ? ref.watch(authStateProvider.select((a) => a.value?.phoneNumber))
+        : null;
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.settingsTitle)),

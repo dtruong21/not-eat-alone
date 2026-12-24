@@ -495,7 +495,7 @@ Settings is one `ListView` of grouped rows (`Settings`, widget-tested in `settin
 
 | Group | Rows (key) | Notes |
 |---|---|---|
-| Account | Edit profile (`settings_edit_profile`, `go('/profile')`), Phone number (read-only, only when the sign-in has one), Sign out (`settings_sign_out`) | Sign out confirms first |
+| Account | Edit profile (`settings_edit_profile`, `go('/profile')`), Phone number (read-only, hidden unless `PHONE_SIGNIN` is on), Sign out (`settings_sign_out`) | Sign out confirms first |
 | Safety | Blocked people (`/settings/blocked`), Safety tips (`/settings/safety`), Contact support (email) | |
 | Notifications | "Notification settings", subtitle "Manage notifications in iOS Settings" (`settings_notifications`) | iOS only (`defaultTargetPlatform`); hidden on Android |
 | Legal | Privacy Policy, Terms of Service, Open-source licences (`showLicensePage` with app name and version) | |

@@ -20,9 +20,9 @@
 
 ### Account & Profile
 
-- **Account creation:** email address, phone number (authentication method)
+- **Account creation:** email address
 - **Profile information:** display name, date of birth (private), age, gender (private), biography, profile photos (stored in Firebase Storage)
-- **Authentication:** sign-in credentials via Firebase Auth (Google, Apple, or phone number); sign-in provider identifiers
+- **Authentication:** sign-in credentials via Firebase Auth (Google or Apple); sign-in provider identifiers
 
 ### Location
 

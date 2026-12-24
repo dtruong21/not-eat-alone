@@ -60,6 +60,7 @@ void main() {
       ProviderScope(
         overrides: [
           appVersionProvider.overrideWith((ref) async => 'v1.1.0 (build 2)'),
+          phoneSigninEnabledProvider.overrideWithValue(true),
           authRepositoryProvider.overrideWithValue(authRepository),
           authStateProvider.overrideWith(
             (ref) => Stream.value(authRepository.currentUser),
@@ -184,6 +185,7 @@ void main() {
         ProviderScope(
           overrides: [
             appVersionProvider.overrideWith((ref) async => 'v1'),
+            phoneSigninEnabledProvider.overrideWithValue(true),
             authRepositoryProvider.overrideWithValue(authRepository),
             authStateProvider.overrideWith(
               (ref) => Stream.value(authRepository.currentUser),
@@ -332,6 +334,7 @@ void main() {
         ProviderScope(
           overrides: [
             appVersionProvider.overrideWith((ref) async => 'v1.1.0 (build 2)'),
+            phoneSigninEnabledProvider.overrideWithValue(true),
             authRepositoryProvider.overrideWithValue(authRepository),
             authStateProvider.overrideWith(
               (ref) => Stream.value(authRepository.currentUser),

@@ -86,7 +86,7 @@ Each person has two Firestore documents:
 | `profiles/{uid}` (public) | any signed-in user, **one doc at a time — `list`/queries are denied** | display name, photos, bio, age in years, rating count/average |
 
 - Only the owner writes either doc. The rating fields on `profiles` are written only by Cloud Functions (Admin SDK).
-- Once `ageVerified` is true, `dob` and `ageVerified` can't be rewritten. The 18+ gate stays **self-declared** behind phone/Apple/Google sign-in; stronger verification is out of scope for v1 and the privacy policy says so.
+- Once `ageVerified` is true, `dob` and `ageVerified` can't be rewritten. The 18+ gate stays **self-declared** behind Apple/Google sign-in; stronger verification is out of scope for v1 and the privacy policy says so.
 - The owner's app keeps the public age correct (`UserRepositoryImpl.watchOwn` rewrites it when the birthday passes). No month/day/year of birth is ever in a public document.
 - Tests: `firebase/rules-test/` (emulator). Migration/rollout: `docs/RELEASE.md` §1.5.
 
