@@ -21,6 +21,10 @@ All notable changes to Convyve that affect users. Format follows [Keep a Changel
 
 ## [Unreleased]
 
+### Removed
+
+- Phone (SMS) sign-in is hidden for now; sign in with Apple or Google.
+
 ### Added
 
 - Convyve now speaks French as well as English: every screen, button, message and accessibility label. It follows your phone's language the first time you open the app, and Settings has a new Language row (System default / English / Français) that switches at once and is remembered.

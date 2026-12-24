@@ -1,7 +1,8 @@
 /// Sign-in screen (`/auth/signin`).
 ///
 /// Shown to signed-out users (see `authRedirect` in
-/// `lib/core/routing/router.dart`). Offers three sign-in methods:
+/// `lib/core/routing/router.dart`). Offers these sign-in methods (phone is
+/// hidden unless [phoneSigninEnabledProvider] is on):
 ///   - Google / Apple: call straight into `AuthRepository`. On success the
 ///     `authStateChanges()` stream fires, `authStateProvider` picks it up,
 ///     and the router's redirect advances the app (to age-gate or home) —
@@ -179,6 +180,7 @@ class _SigninScreenState extends ConsumerState<SigninScreen> {
     final textTheme = theme.textTheme;
     final isBusy = _pendingMethod != null;
     final showUnderage = ref.watch(underageNoticeProvider);
+    final phoneEnabled = ref.watch(phoneSigninEnabledProvider);
 
     return Scaffold(
       body: SafeArea(
@@ -208,6 +210,7 @@ class _SigninScreenState extends ConsumerState<SigninScreen> {
               ),
               const SizedBox(height: WarmPlayfulSpacing.s6),
               AppButton(
+                key: const Key('signin_google_button'),
                 label: context.l10n.signinContinueGoogle,
                 loadingLabel: context.l10n.signinSigningIn,
                 variant: AppButtonVariant.outlined,
@@ -223,62 +226,64 @@ class _SigninScreenState extends ConsumerState<SigninScreen> {
                 signingIn: _pendingMethod == SigninMethod.apple,
                 onPressed: _signInWithApple,
               ),
-              const SizedBox(height: WarmPlayfulSpacing.s5),
-              Row(
-                children: [
-                  Expanded(child: Divider(color: colors.outlineVariant)),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: WarmPlayfulSpacing.s3,
-                    ),
-                    child: Text(
-                      context.l10n.signinOr,
-                      style: textTheme.bodyMedium?.copyWith(
-                        color: context.wp.muted,
+              if (phoneEnabled) ...[
+                const SizedBox(height: WarmPlayfulSpacing.s5),
+                Row(
+                  children: [
+                    Expanded(child: Divider(color: colors.outlineVariant)),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: WarmPlayfulSpacing.s3,
+                      ),
+                      child: Text(
+                        context.l10n.signinOr,
+                        style: textTheme.bodyMedium?.copyWith(
+                          color: context.wp.muted,
+                        ),
                       ),
                     ),
-                  ),
-                  Expanded(child: Divider(color: colors.outlineVariant)),
-                ],
-              ),
-              const SizedBox(height: WarmPlayfulSpacing.s5),
-              TextField(
-                key: const Key('signin_phone_field'),
-                controller: _phoneController,
-                focusNode: _phoneFocus,
-                enabled: !isBusy,
-                keyboardType: TextInputType.phone,
-                autofillHints: const [AutofillHints.telephoneNumber],
-                inputFormatters: [
-                  FilteringTextInputFormatter.allow(RegExp('[0-9+ ]')),
-                ],
-                // Room for the error line and the button under the field.
-                scrollPadding: const EdgeInsets.only(
-                  bottom: WarmPlayfulSize.keyboardReveal,
+                    Expanded(child: Divider(color: colors.outlineVariant)),
+                  ],
                 ),
-                onChanged: (_) {
-                  if (_phoneInvalid) setState(() => _phoneInvalid = false);
-                },
-                decoration: InputDecoration(
-                  labelText: context.l10n.signinPhoneLabel,
-                  hintText: '+33 6 12 34 56 78',
-                  errorText: _phoneInvalid
-                      ? context.l10n.signinPhoneError
-                      : null,
-                  errorMaxLines: 3,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(WarmPlayfulRadius.sm),
+                const SizedBox(height: WarmPlayfulSpacing.s5),
+                TextField(
+                  key: const Key('signin_phone_field'),
+                  controller: _phoneController,
+                  focusNode: _phoneFocus,
+                  enabled: !isBusy,
+                  keyboardType: TextInputType.phone,
+                  autofillHints: const [AutofillHints.telephoneNumber],
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(RegExp('[0-9+ ]')),
+                  ],
+                  // Room for the error line and the button under the field.
+                  scrollPadding: const EdgeInsets.only(
+                    bottom: WarmPlayfulSize.keyboardReveal,
+                  ),
+                  onChanged: (_) {
+                    if (_phoneInvalid) setState(() => _phoneInvalid = false);
+                  },
+                  decoration: InputDecoration(
+                    labelText: context.l10n.signinPhoneLabel,
+                    hintText: '+33 6 12 34 56 78',
+                    errorText: _phoneInvalid
+                        ? context.l10n.signinPhoneError
+                        : null,
+                    errorMaxLines: 3,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(WarmPlayfulRadius.sm),
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(height: WarmPlayfulSpacing.s4),
-              AppButton(
-                label: context.l10n.signinSendCode,
-                loadingLabel: context.l10n.authSendingCode,
-                height: WarmPlayfulSize.actionHeight,
-                isLoading: _pendingMethod == SigninMethod.phone,
-                onPressed: isBusy ? null : _sendPhoneCode,
-              ),
+                const SizedBox(height: WarmPlayfulSpacing.s4),
+                AppButton(
+                  label: context.l10n.signinSendCode,
+                  loadingLabel: context.l10n.authSendingCode,
+                  height: WarmPlayfulSize.actionHeight,
+                  isLoading: _pendingMethod == SigninMethod.phone,
+                  onPressed: isBusy ? null : _sendPhoneCode,
+                ),
+              ],
               if (_error != null) ...[
                 const SizedBox(height: WarmPlayfulSpacing.s4),
                 // Appears without user action (SMS failure, timeout):

@@ -186,7 +186,7 @@ ux-capture: ios-plist ios-sim-boot ios-privacy
 	if [ $$up -ne 1 ]; then echo "[ux-capture] host script did not come up"; exit 1; fi; \
 	firebase emulators:exec --only "auth,firestore:(default),functions,storage" \
 		--project not-eat-alone \
-		"fvm flutter drive --driver ux_audit/driver.dart --target ux_audit/capture_test.dart -d '$(DEVICE)' --dart-define=UX_LOCALE=$(UX_LOCALE)"; \
+		"fvm flutter drive --driver ux_audit/driver.dart --target ux_audit/capture_test.dart -d '$(DEVICE)' --dart-define=UX_LOCALE=$(UX_LOCALE) --dart-define=PHONE_SIGNIN=true"; \
 	status=$$?; \
 	touch /tmp/convyve-ux/.done; \
 	wait $$host; hoststatus=$$?; \

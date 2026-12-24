@@ -109,7 +109,7 @@ Future<void> signOutTestUser() => FirebaseAuth.instance.signOut();
 /// [signOutTestUser]. Bounded (10 s); a missing sign-in screen fails here.
 Future<void> signOutAndAwaitSignIn(WidgetTester tester) async {
   await signOutTestUser();
-  final signIn = find.byKey(const Key('signin_phone_field'));
+  final signIn = find.byKey(const Key('signin_google_button'));
   final deadline = DateTime.now().add(const Duration(seconds: 10));
   while (signIn.evaluate().isEmpty && DateTime.now().isBefore(deadline)) {
     await tester.pump(const Duration(milliseconds: 100));

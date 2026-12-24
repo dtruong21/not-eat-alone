@@ -24,7 +24,7 @@ The English text below was drafted before the app shipped and was checked agains
 | 10 | PRD open question (Apple 1.2 / Google UGC) | n/a | No automated profanity/image moderation; reviewers may reject. | See PRD "Moderation" decision; have a blocklist fallback ready. |
 | 11 | Counts under Subtitle, Short description, Keywords | 29 / 60 / 92 characters | Actual: 15 / 58 / 83. | Corrected in §1 (15 and 58) and §2 (83). |
 | 12 | PRD "Moderation" note and feature list: "report (user/meal/message)" | Messages can be reported | Not true in the app: reports exist only for a person (`user`) and a meal (`meal`); there is no message reporting. | Do not claim message reporting in store copy or in the Apple 1.2 / Google UGC answers. Say "block and report a person or a meal". Fix the PRD line separately. |
-| 13 | §9 Demo Account (`demo@convyve.test` + password) | Reviewers log in with email and password | The app only supports Apple, Google and phone sign-in; an email/password account cannot exist. | Create a Firebase Auth test phone number with a fixed verification code and give both in the review notes (recommendation; see §9). |
+| 13 | §9 Demo Account (`demo@convyve.test` + password) | Reviewers log in with email and password | The app only supports Apple and Google sign-in; an email/password account cannot exist. | Tell reviewers to use Sign in with Apple (see §9). |
 
 ---
 
@@ -194,7 +194,7 @@ Answer in App Store Connect > App Information > Age Rating:
 Complete in Google Play Console > App Content > Data Safety:
 
 **Data types collected:**
-- [ ] Personal info (name, email, phone, date of birth, gender, biography)
+- [ ] Personal info (name, email, date of birth, gender, biography)
 - [ ] Photos (user uploads)
 - [ ] Location (coarse city/geohash, not GPS)
 - [ ] Messages (direct messages between matches)
@@ -225,12 +225,12 @@ Complete in Google Play Console > App Content > Data Safety:
 
 **App Store & Google Play review teams may request test credentials.** Provide:
 
-**An email/password demo account cannot work**: the app only offers Apple, Google and phone sign-in (see "Verify before submission" #13). Recommendation:
+**An email/password demo account cannot work**: the app only offers Apple and Google sign-in (see "Verify before submission" #13). Recommendation:
 
-- **Test phone number:** add a fictional number in Firebase Console > Authentication > Sign-in method > Phone > "Phone numbers for testing", with a fixed 6-digit verification code. Firebase skips the real SMS for it.
-- **Review notes:** give the reviewer that phone number and code, and say the app signs in by phone, Apple or Google.
+- **Apple:** the App Review team signs in with their own Apple ID ("Sign in with Apple"), then completes the 18+ gate.
+- **Review notes:** say the app signs in with Apple or Google and needs no invitation.
 - **Pre-populated data:** Create a few test meals, a match, and sample messages for the reviewer to explore without friction.
-- **Note in submission:** "Sign in with the phone number <test number> and verification code <code>, then you can test the full flow (post a meal, request, chat, rate)."
+- **Note in submission:** "Sign in with Apple, then you can test the full flow (post a meal, request, chat, rate)."
 
 ---
 
@@ -252,7 +252,7 @@ Complete in Google Play Console > App Content > Data Safety:
 - [ ] Privacy policy and terms are **legally reviewed** (currently DRAFT)
 
 ### Functionality
-- [ ] Sign-up flow (Google / Apple / phone) works and enforces 18+ birthdate
+- [ ] Sign-up flow (Google / Apple) works and enforces 18+ birthdate
 - [ ] Discovery feed loads meals and filters by location (Paris geohash)
 - [ ] Meal posting, request, match, and chat flows are end-to-end functional
 - [ ] Ratings, block/report, and women-only meal filters work
@@ -296,7 +296,7 @@ Before uploading to App Store and Google Play:
    - **App Store:** 6.9" iPhone, 1290 × 2796 px
    - **Google Play:** portrait phone, 1080 × 1920 px
 4. **App icon**: Ensure icon is 1024 × 1024 px, follows store guidelines (no rounded corners, safe-zone padding), and is uploaded to both consoles.
-5. **Demo account**: Create a Firebase Auth test phone number with a fixed code (see §9); provide both to the store review teams.
+5. **Demo account**: Not needed: reviewers sign in with Apple or Google (see §9).
 6. **Build signing**: Generate signed APK (Android) and IPA (iOS) using your private keys / certificates. Store the keys securely.
 7. **App Store specific**:
    - [ ] Provide App Store Connect credentials or invite Apple to review via invitation
